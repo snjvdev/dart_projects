@@ -55,7 +55,30 @@ class WeatherTemperature {
 }
 
 void main(List<String> arguments) {
+  //! Dart is an Object Oriented Programming Language -> Mostly Everthing in Dart is a class, and Objects are instance of these classes.
+  //! Everthing you place inside a Dart's variable is an Object => an instance of a class
+  int z = 5; // == int z = int(value:5);
+  //! Dart is a Strongly Typed language meaning that everthing has a type.
+  //! Explicit Type Annotations are optional; Dart is able to infer types
+  // var keyword @compile-time, dynamic keyword @run-time
+  //! Dart is a Sound typed System, it cant never evaluate into an unknown state.
+  //! Variables can't contain null, unless you say they can //--> int a; <---Non-nullable int? a; <--- Nullable.
+  //! Dart is an Ecosystem based on Packages
+  //! Dart Packages can depend one on another
+  //! Dart Packages use libraries to share code one with another
+  //! Libraries are stored inside the lib folder
+  //! Files outside lib folder are not shared with other packages.
+
   // print('Hello world: ${console_full_project.calculate()}!');
+
+  String car = "BMW";
+  // String -> the type of the variable
+  // car -> the variable name (identifier)
+  // 'BMW' -> the value of the variable
+
+  // if values are not been assigned it does take has an null value
+
+  // so.. Non-Nullable Variables Must be initialized (To a NON-NULL VALUE) Before Accessed or Used (Not neccesarily at declaration!)
 
   //! Global Variable...
   print(global);
@@ -91,4 +114,109 @@ void main(List<String> arguments) {
 
   // but we tring to access it, this could be declared and accessed for first time, which means late declarazation..
   print(WeatherTemperature().temperature);
+
+  var vi = 5;
+  print(vi);
+  vi = 6;
+  print(vi);
+
+  dynamic di = [3, 4, 5];
+
+  di.add(5);
+
+  final int first;
+  first = 4;
+
+  const last = 4;
+  // last =6;
+
+  //! dynamic / var / final / const
+
+  // dynamic -> Less Restrictive
+  // const -> Most Restrictive.
+
+  // dynamic -> can change variable type, variable can be Reassigned to another value (The same type or Not)
+  // var -> can't change varible type, variable can be Reassigned to another value (The Same Type).
+  // final -> can't change variable type, variables can't be Reassigned to another value.
+  // Const -> can't change Variable type, Variables can't be Reassigned to another value.
+
+  // Then Difference between
+  // Final & Const?
+
+  // Const -> cant only creates an variable it also been used on values and cosntructors that create an constant values.
+
+  // Marking Varibale as Const
+  // const pi = 3.1415
+
+  // Marking value as Const see the definition
+  // int a = 5 ; // int a = const int(value:5);
+
+  // a is not const, so it can be reassigned
+  // a = 6;
+  // a = 7;
+  // a = 8;
+
+  // var list = const [1,2,3];
+
+  //! if the value is const [1,2,3], it does not mean variable of the value is constant .
+  //var list 2 = const [1,2,3];
+
+  // if variable been marked as const -> whole is const and can't reassign to the another values.
+
+  // const list3 = [2,2,2];
+
+  //! final list3 DOES NOT Mean [1,2,3] list is const!
+  final list3 = [1, 2, 3];
+
+  //! since [1,2,3] is not const, you can mutate its content
+
+  list3.add(4);
+  list3.add(5);
+  list3.add(6);
+
+  //! here list6 been assigned on the const values
+  // final list6 = const [1, 2, 3];
+  // but by modifing the list6 does give an error as it is only have an references but on compile time it throws an run time error.
+
+  // list6.add(4);
+  // list6.add(5);
+  // list6.add(6);
+
+  //! yet list3 is an final variable it can't be reassigned.
+
+  // list3 = [1,2,3];
+
+  //! but list3 can be modified as mentions above.
+
+  final list4 = const [1, 2, 3];
+  const list5 = [1, 2, 3];
+
+  print(list4.hashCode);
+  print(list5.hashCode);
+
+  // var c1 = C(list: [1, 2, 3]);
+  // var c2 = C(list: [1, 2, 3]);
+
+  // print(c1.hashCode);
+  // print(c2.hashCode);
+
+  //! Both HashCodes are not same --> so, ->> so, even if the values are same and from the same class,
+  //! --> it should be like the -> constructor of C should marked as the const -> so on that case hascode will be same.
+
+  var c1 = const C(list: [1, 2, 3]);
+  var c2 = const C(list: [1, 2, 3]);
+
+  print(c1.hashCode);
+  print(c2.hashCode);
+}
+
+// if need to use the const value on the instance class it should marked as an static
+class B {
+  static const b = 5;
+}
+
+class C {
+  //! final list that will hold constant lists.
+  final List<int>? list;
+  const C({this.list});
 }
