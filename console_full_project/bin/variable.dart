@@ -70,7 +70,8 @@ void main(List<String> arguments) {
   //! Files outside lib folder are not shared with other packages.
 
   // print('Hello world: ${console_full_project.calculate()}!');
-
+  print(Z('SANJEEVI'));
+  print(Y(nonNullable: 'NonNullable'));
   String car = "BMW";
   // String -> the type of the variable
   // car -> the variable name (identifier)
@@ -122,8 +123,9 @@ void main(List<String> arguments) {
 
   dynamic di = [3, 4, 5];
 
-  di.add(5);
+  // di.add('zdc');
 
+  // print(di);
   final int first;
   first = 4;
 
@@ -143,7 +145,7 @@ void main(List<String> arguments) {
   // Then Difference between
   // Final & Const?
 
-  // Const -> cant only creates an variable it also been used on values and cosntructors that create an constant values.
+  // Const -> cant only creates an variable it also been used on values and Constructors that create an constant values.
 
   // Marking Varibale as Const
   // const pi = 3.1415
@@ -206,8 +208,16 @@ void main(List<String> arguments) {
   var c1 = const C(list: [1, 2, 3]);
   var c2 = const C(list: [1, 2, 3]);
 
-  print(c1.hashCode);
-  print(c2.hashCode);
+  print('Class C ${c1.hashCode}');
+  print('Class C ${c2.hashCode}');
+
+  var iden = Identical('SANJEEVI');
+  var iden1 = Identical('SANJEEvI');
+
+  print(
+    'Identical without HashCode Override but with == override ${iden == iden1}',
+  );
+  print('Identical with HashCode & with == override ${iden == iden1}');
 }
 
 // if need to use the const value on the instance class it should marked as an static
@@ -220,3 +230,56 @@ class C {
   final List<int>? list;
   const C({this.list});
 }
+
+class Z {
+  Z(this.name) : age = '27';
+  final String name;
+  final String age;
+
+  @override
+  String toString() {
+    return '$name, $age';
+  }
+}
+
+class Y {
+  Y({required this.nonNullable, this.nullable})
+    : afterConstructorInitialization = 'act',
+      lateInitialization = 'LatelyInitialized',
+      lateNullable = 'LateNullable';
+
+  final String nonNullable;
+  final String? nullable;
+  late String lateNullable;
+  late String lateInitialization;
+  late String? withoutTheConstructor;
+  final String afterConstructorInitialization;
+
+  @override
+  String toString() {
+    return '$nonNullable, $nullable, $afterConstructorInitialization, $lateInitialization, $lateNullable';
+    //!here the withoutheconstructor should be declared before accessing it.
+    // $withoutTheConstructor ';
+  }
+}
+
+class Identical {
+  Identical(this.name);
+  // final Object name1;
+  final String name;
+
+  @override
+  bool operator ==(Object other) =>
+      other is Identical && other.name == name ? true : false;
+
+  @override
+  int get hashCode => name.hashCode;
+}
+
+class Fish {}
+
+
+//! What is canonicalized? -> 
+//! diff between identical vs == in dart.
+//! Identical Class are been like the one which has been the go-to resource for an identification and for the Identical Class have an == operator so, the wihout canonical it will be true, actually.
+// and even without the hashCode it can be like the false statement, why hashcode is important. ()
